@@ -1,0 +1,11 @@
+<Shell
+    x:Class="uni_todolist.AppShell"
+    xmlns:local="clr-namespace:uni_todolist"
+    Title="uni_todolist">
+
+    <ShellContent
+        Title="Taskqs"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+</Shell>
