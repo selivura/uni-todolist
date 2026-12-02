@@ -5,6 +5,8 @@ namespace uni_todolist
         public AppShell()
         {
             InitializeComponent();
+            Routing.RegisterRoute(nameof(TaskPage), typeof(TaskPage));
+            Routing.RegisterRoute(nameof(CategoryPage), typeof(CategoryPage));
         }
     }
 }

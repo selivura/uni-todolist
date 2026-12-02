@@ -1,0 +1,92 @@
+<ContentPage x:Class="uni_todolist.TaskPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:uni_todolist.Converters"
+             xmlns:views="clr-namespace:uni_todolist.Views"
+             Title="Task">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:HexColorConverter x:Key="HexColorConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <Button Text="Back" Command="{Binding BackCommand}" />
+                <Label Grid.Column="1" Text="Task" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+                <Button Grid.Column="2" Text="Save" Command="{Binding SaveCommand}" />
+            </Grid>
+            
+            <Label Text="Title" FontAttributes="Bold" />
+            <Entry Text="{Binding Title, Mode=TwoWay}" Placeholder="Task title" />
+            <Label Text="Description" FontAttributes="Bold" />
+            <Editor Text="{Binding Description, Mode=TwoWay}" Placeholder="Description" AutoSize="TextChanges" MinimumHeightRequest="100" />
+            <HorizontalStackLayout Spacing="10">
+                <CheckBox IsChecked="{Binding IsCompleted, Mode=TwoWay}" />
+                <Label Text="Completed" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Categories" FontSize="18" FontAttributes="Bold" VerticalOptions="Center" />
+                <Button Grid.Column="1" Text="Add category" Command="{Binding AddCategoryCommand}" />
+            </Grid>
+            
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Categories}" Spacing="6">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Border BackgroundColor="{Binding ColorHex, Converter={StaticResource HexColorConverter}}" StrokeThickness="0" Padding="10,5">
+                                <Label Text="{Binding Name}" TextColor="Black" />
+                            </Border>
+                            <Button Grid.Column="1" Text="Remove" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RemoveCategoryCommand}" CommandParameter="{Binding .}" />
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+            
+            <Border IsVisible="{Binding IsCategoryPickerVisible}" Padding="10">
+                <VerticalStackLayout Spacing="6">
+                    
+                    <Label Text="Available categories" FontAttributes="Bold" />
+                    
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding AvailableCategories}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="*,Auto">
+
+                                    <Label Text="{Binding Name}" TextColor="{Binding ColorHex}" VerticalOptions="Center" />
+
+                                    <HorizontalStackLayout Grid.Column="1">
+                                        <Button Text="Add" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.AddExistingCategoryCommand}" CommandParameter="{Binding .}" />
+                                        <Button Text="Remove" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RemoveAvailableCategoryCommand}" CommandParameter="{Binding .}" />
+                                    </HorizontalStackLayout>
+                                    
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    
+                    <Button Text="Add new" Command="{Binding CreateCategoryCommand}" />
+                    
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Subtasks" FontSize="18" FontAttributes="Bold" VerticalOptions="Center" />
+                <Button Grid.Column="1" Text="Add subtask" Command="{Binding AddSubtaskCommand}" IsEnabled="{Binding CanCreateSubtask}" />
+            </Grid>
+            
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Subtasks}" Spacing="6">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <views:TaskItemView
+                            OpenCommand="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenSubtaskCommand}"
+                            RemoveCommand="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RemoveSubtaskCommand}"
+                            MoveUpCommand="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.MoveSubtaskUpCommand}"
+                            MoveDownCommand="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.MoveSubtaskDownCommand}" />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

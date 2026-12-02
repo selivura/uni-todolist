@@ -1,0 +1,36 @@
+<ContentView x:Class="uni_todolist.Views.TaskItemView"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:uni_todolist.Converters"
+             x:Name="root">
+    <ContentView.Resources>
+        <ResourceDictionary>
+            <converters:HexColorConverter x:Key="HexColorConverter" />
+        </ResourceDictionary>
+    </ContentView.Resources>
+    <Border Stroke="#DDDDDD" StrokeThickness="1" Padding="12" Margin="0,0,0,10">
+        <Border.GestureRecognizers>
+            <TapGestureRecognizer Command="{Binding Source={x:Reference root}, Path=OpenCommand}" CommandParameter="{Binding .}" />
+        </Border.GestureRecognizers>
+        <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto">
+            <CheckBox IsChecked="{Binding IsCompleted, Mode=TwoWay}" VerticalOptions="Center" />
+            <Label Grid.Column="1" Text="{Binding Title}" FontSize="18" FontAttributes="Bold" VerticalOptions="Center" />
+            <HorizontalStackLayout Grid.Row="1" Grid.Column="1" Spacing="6" BindableLayout.ItemsSource="{Binding Categories}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="{Binding ColorHex, Converter={StaticResource HexColorConverter}}" StrokeThickness="0" Padding="8,3">
+                            <Label Text="{Binding Name}" FontSize="12" TextColor="Black" />
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Grid.Column="2" Grid.RowSpan="2" Spacing="8" VerticalOptions="Center">
+                <VerticalStackLayout Spacing="0" VerticalOptions="Center">
+                    <Button Text="▲" FontSize="12" Padding="6,0" Command="{Binding Source={x:Reference root}, Path=MoveUpCommand}" CommandParameter="{Binding .}" />
+                    <Button Text="▼" FontSize="12" Padding="6,0" Command="{Binding Source={x:Reference root}, Path=MoveDownCommand}" CommandParameter="{Binding .}" />
+                </VerticalStackLayout>
+                <Button Text="Remove" Command="{Binding Source={x:Reference root}, Path=RemoveCommand}" CommandParameter="{Binding .}" />
+            </HorizontalStackLayout>
+        </Grid>
+    </Border>
+</ContentView>

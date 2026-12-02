@@ -1,0 +1,39 @@
+<ContentPage x:Class="uni_todolist.CategoryPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:uni_todolist.Converters"
+             Title="Create Category">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:HexColorConverter x:Key="HexColorConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <Label Text="Create category" FontSize="26" FontAttributes="Bold" />
+            <Label Text="Name" FontAttributes="Bold" />
+            <Entry Text="{Binding Name, Mode=TwoWay}" Placeholder="Category name" />
+            <Label Text="Color (HEX)" FontAttributes="Bold" />
+            <Entry Text="{Binding ColorHex, Mode=TwoWay}" Placeholder="#RRGGBB" />
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" Padding="0,4">
+                <Border WidthRequest="48" HeightRequest="48" Stroke="#CCCCCC" StrokeThickness="1" BackgroundColor="{Binding ColorHex, Converter={StaticResource HexColorConverter}}" />
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                    <Label Text="Preview" FontAttributes="Bold" />
+                    <Label Text="{Binding Name, TargetNullValue=Category name}" TextColor="{Binding ColorHex, Converter={StaticResource HexColorConverter}}" FontSize="18" />
+                </VerticalStackLayout>
+            </Grid>
+            <Label Text="Presets" FontAttributes="Bold" />
+            <HorizontalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding PresetColors}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Button Text="{Binding .}" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SelectColorCommand}" CommandParameter="{Binding .}" TextColor="{Binding ., Converter={StaticResource HexColorConverter}}" />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </HorizontalStackLayout>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Text="Cancel" Command="{Binding CancelCommand}" />
+                <Button Grid.Column="1" Text="Save and add" Command="{Binding SaveAndAddCommand}" />
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

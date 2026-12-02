@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="uni-todolist/uni-todolist.csproj" />
+  <Project Path="uni-todolist.Tests/uni-todolist.Tests.csproj" />
+  <Project Path="uni-todolist/uni-todolist.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>

@@ -1,24 +1,22 @@
-﻿namespace uni_todolist
+﻿using Microsoft.Extensions.DependencyInjection;
+using uni_todolist.ViewModels;
+
+namespace uni_todolist;
+
+public partial class MainPage : ContentPage
 {
-    public partial class MainPage : ContentPage
+    private TaskListViewModel ViewModel => (TaskListViewModel)BindingContext;
+
+    public MainPage()
     {
-        int count = 0;
+        InitializeComponent();
+        BindingContext = Application.Current?.Handler?.MauiContext?.Services.GetRequiredService<TaskListViewModel>()
+            ?? throw new InvalidOperationException("The task list view model is not registered.");
+    }
 
-        public MainPage()
-        {
-            InitializeComponent();
-        }
-
-        private void OnCounterClicked(object? sender, EventArgs e)
-        {
-            count++;
-
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
-
-            SemanticScreenReader.Announce(CounterBtn.Text);
-        }
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await ViewModel.RefreshAsync();
     }
 }
